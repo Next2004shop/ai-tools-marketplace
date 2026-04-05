@@ -1,0 +1,60 @@
+appId: com.aitoolsmarketplace.app
+productName: AI Tools Marketplace
+directories:
+  buildResources: assets
+  output: out
+files:
+  - from: dist
+    to: .
+  - from: electron
+    to: .
+  - node_modules
+  - package.json
+
+win:
+  target:
+    - nsis
+    - portable
+  certificateFile: null
+  certificatePassword: null
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.productivity
+  hardenedRuntime: true
+  gatekeeperAssess: false
+
+dmg:
+  contents:
+    - x: 130
+      y: 220
+      type: file
+    - x: 438
+      y: 220
+      type: link
+      path: /Applications
+
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Utility
+
+appImage:
+  artifactName: ${name}-${version}.${ext}
+
+deb:
+  artifactName: ${name}_${version}_${arch}.${ext}
+
+publish:
+  provider: github
+  owner: your-org
+  repo: ai-tools-marketplace
